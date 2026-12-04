@@ -1,13 +1,12 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  # MSI CI: manual dispatch only. Previous triggers: push, pull_request
+  workflow_dispatch:
 
 jobs:
   rust:
-    runs-on: ubuntu-latest
+    runs-on: msi
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
